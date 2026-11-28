@@ -1,0 +1,13 @@
+#pragma once
+
+#include <stdbool.h>
+#include <stddef.h>
+
+typedef struct {
+    const char *name;
+    unsigned argc;
+    const char *argv[4];
+    bool truncated;
+} command_t;
+
+const command_t *stdio_text_protocol_handle(void);
