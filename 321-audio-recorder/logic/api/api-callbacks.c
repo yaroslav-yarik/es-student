@@ -3,6 +3,7 @@
 
 #include <errno.h>
 #include <inttypes.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -311,6 +312,14 @@ static void print_dma_cap(const uint16_t *samples, uint32_t count, uint32_t dura
            count, duration, expected, (unsigned)min, (unsigned)max, (double)sum / count);
 }
 
+static void start_block(uint32_t count, block_task_callback_t callback)
+{
+    if (telemetry_task_get_state() == TELEMETRY_STATE_RUN ||
+        !block_task_start(count, callback)) {
+        puts("error: adc busy");
+    }
+}
+
 static void cmd_dma_cap(const command_t *command)
 {
     uint32_t count;
@@ -323,10 +332,7 @@ static void cmd_dma_cap(const command_t *command)
         puts("error: N must be 1..8192");
         return;
     }
-    if (telemetry_task_get_state() == TELEMETRY_STATE_RUN ||
-        !block_task_start(count, print_dma_cap)) {
-        puts("error: adc busy");
-    }
+    start_block(count, print_dma_cap);
 }
 
 void api_send_frame(const stream_header_t *header, const uint8_t *data, uint32_t bytes)
@@ -366,6 +372,116 @@ static void cmd_stream_stop(const command_t *command)
            stream_task_get_overruns());
 }
 
+static void cmd_generate_tone(const command_t *command)
+{
+    uint32_t hz;
+    if (command->truncated || command->argc != 1 || !parse_u32(command->argv[0], &hz)) {
+        puts("error: usage generate_tone <Hz>");
+        return;
+    }
+    if (!platform_tone_set(hz)) {
+        puts("error: Hz must be 0 or 20..20000");
+        return;
+    }
+    if (hz == 0) {
+        puts("tone: off");
+    } else {
+        printf("tone: %" PRIu32 " Hz\n", hz);
+    }
+}
+
+static void cmd_wdt_enable(const command_t *command)
+{
+    uint32_t timeout_ms;
+    if (command->truncated || command->argc != 1 ||
+        !parse_u32(command->argv[0], &timeout_ms)) {
+        puts("error: usage wdt_enable <timeout_ms>");
+        return;
+    }
+    if (!platform_watchdog_enable(timeout_ms)) {
+        puts("error: timeout_ms must be 1..8388");
+        return;
+    }
+    printf("wdt: enabled, timeout %" PRIu32 " ms\n", timeout_ms);
+}
+
+static void cmd_hang(const command_t *command)
+{
+    (void)command;
+    puts("hang: superloop stopped");
+    fflush(stdout);
+    // The watchdog must recover while the superloop has stopped feeding it.
+    for (;;) {
+    }
+}
+
+static void cmd_reset_reason(const command_t *command)
+{
+    (void)command;
+    uint32_t restarts;
+    const bool watchdog = platform_watchdog_caused_reset(&restarts);
+    printf("reset: %s, restarts %" PRIu32 "\n", watchdog ? "watchdog" : "other", restarts);
+}
+
+static uint32_t mic_sum(const uint16_t *samples, uint32_t count)
+{
+    uint32_t sum = 0;
+    for (uint32_t i = 0; i < count; ++i) {
+        sum += samples[i];
+    }
+    return sum;
+}
+
+static void print_mic_bias(const uint16_t *samples, uint32_t count, uint32_t duration)
+{
+    (void)duration;
+    const float mean = (float)mic_sum(samples, count) / count;
+    printf("mic: bias %.3f V\n", (double)platform_adc_volts(mean));
+}
+
+static void print_mic_level(const uint16_t *samples, uint32_t count, uint32_t duration)
+{
+    (void)duration;
+    const int32_t center = (int32_t)(mic_sum(samples, count) / count);
+    uint64_t squares = 0;
+    uint32_t peak = 0;
+    for (uint32_t i = 0; i < count; ++i) {
+        const int32_t delta = (int32_t)samples[i] - center;
+        const uint32_t magnitude = (uint32_t)(delta < 0 ? -delta : delta);
+        squares += (uint64_t)magnitude * magnitude;
+        if (magnitude > peak) {
+            peak = magnitude;
+        }
+    }
+    const float rms = sqrtf((float)squares / count);
+    const uint32_t window_ms = (uint64_t)count * 1000 / PLATFORM_SAMPLE_RATE_HZ;
+    printf("mic: level %.1f mV rms, peak %.1f mV, %" PRIu32 " ms\n",
+           (double)platform_adc_volts(rms) * 1000, (double)platform_adc_volts(peak) * 1000,
+           window_ms);
+}
+
+static void cmd_mic_bias(const command_t *command)
+{
+    (void)command;
+    start_block(PLATFORM_SAMPLE_RATE_HZ / 10, print_mic_bias);
+}
+
+static void cmd_mic_level(const command_t *command)
+{
+    uint32_t window_ms = 100;
+    if (command->truncated || command->argc > 1 ||
+        (command->argc == 1 && !parse_u32(command->argv[0], &window_ms))) {
+        puts("error: usage mic_level [<ms>]");
+        return;
+    }
+    const uint64_t count = (uint64_t)window_ms * PLATFORM_SAMPLE_RATE_HZ / 1000;
+    if (count == 0 || count > PLATFORM_BLOCK_MAX) {
+        puts("error: ms must be 1..185");
+        return;
+    }
+    start_block((uint32_t)count, print_mic_level);
+}
+
 const api_command_t api_commands[] = {
     {"info", "device passport", info},
     {"uptime", "time since reset", uptime},
@@ -391,5 +507,11 @@ const api_command_t api_commands[] = {
     {"dma_cap", "capture an ADC block with DMA: dma_cap <N>", cmd_dma_cap},
     {"stream_start", "start sending ADC frames: stream_start [8|16]", cmd_stream_start},
     {"stream_stop", "stop streaming and report counters", cmd_stream_stop},
+    {"generate_tone", "generate a PWM test tone: generate_tone <Hz>", cmd_generate_tone},
+    {"wdt_enable", "enable watchdog: wdt_enable <timeout_ms>", cmd_wdt_enable},
+    {"hang", "stop serving commands until hardware watchdog resets", cmd_hang},
+    {"reset_reason", "explain last reset and report restart count", cmd_reset_reason},
+    {"mic_bias", "measure microphone DC bias", cmd_mic_bias},
+    {"mic_level", "measure microphone rms and peak: mic_level [<ms>]", cmd_mic_level},
     {0},
 };

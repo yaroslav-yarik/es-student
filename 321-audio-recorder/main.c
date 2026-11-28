@@ -31,7 +31,7 @@ int main(void)
     profiling_stopwatch_init(TIMER_STREAM, "stream");
     LOG_INF("%s %s\n", FIRMWARE_NAME, FIRMWARE_VERSION);
 
-    for (;;) {
+    while (true) {
         profiling_start(TIMER_LOOP);
 
         profiling_start(TIMER_COMMAND);
@@ -65,6 +65,7 @@ int main(void)
         stream_task_handle();
         profiling_stop(TIMER_STREAM);
 
+        platform_watchdog_feed();
         profiling_stop(TIMER_LOOP);
     }
 }

@@ -11,13 +11,13 @@ target_compile_definitions(profiling PUBLIC PROFILING_ENABLED=1)
 
 add_library(platform STATIC platform/platform.c)
 target_include_directories(platform PUBLIC .)
-target_link_libraries(platform PRIVATE pico_stdlib hardware_adc hardware_dma)
+target_link_libraries(platform PRIVATE pico_stdlib hardware_adc hardware_dma hardware_pwm hardware_watchdog)
 
 add_library(logic STATIC logic/api/api.c logic/api/api-callbacks.c
     logic/led-task/led-task.c logic/button-task/button-task.c logic/pi-task/pi-task.c
     logic/telemetry-task/telemetry-task.c logic/block-task/block-task.c logic/stream-task/stream-task.c)
 target_include_directories(logic PUBLIC logic PRIVATE .)
-target_link_libraries(logic PUBLIC stdio_text_protocol PRIVATE platform systime profiling device)
+target_link_libraries(logic PUBLIC stdio_text_protocol PRIVATE platform systime profiling device m)
 
 add_executable(${PROJECT_NAME} main.c)
 target_link_libraries(${PROJECT_NAME} PRIVATE logic platform profiling logging pico_stdlib)

@@ -1,20 +1,29 @@
 #include "platform.h"
 
 #include "hardware/adc.h"
+#include "hardware/clocks.h"
 #include "hardware/dma.h"
 #include "hardware/gpio.h"
 #include "hardware/irq.h"
+#include "hardware/pwm.h"
+#include "hardware/watchdog.h"
 #include "pico/stdlib.h"
 
 #define VOLTAGE_PIN 26
 #define VOLTAGE_ADC_CHANNEL 0
 #define TEMP_ADC_CHANNEL 4
 #define ADC_CLOCK_HZ 48000000.0f
+#define WATCHDOG_MAX_MS 8388
+#define TONE_PIN 20
+#define TONE_TICKS_HZ 1000000U
 
 static const unsigned led_pin = 25;
 static const unsigned button_pin = 15;
 static const unsigned charge_pin = 22;
 static const float volts_per_count = 3.3f / 4096.0f;
+static uint tone_slice;
+static bool watchdog_reset;
+static uint32_t watchdog_restarts;
 
 typedef enum { ADC_FREE, ADC_CAPTURE, ADC_BLOCK, ADC_STREAM } adc_user_t;
 static volatile adc_user_t adc_user;
@@ -43,6 +52,7 @@ static _Alignas(4) uint8_t stream_buffers[2][PLATFORM_STREAM_BYTES];
 static volatile bool stream_ready[2];
 static volatile uint32_t stream_overruns;
 static uint32_t stream_next;
+static uint32_t stream_samples;
 
 static bool on_blink(repeating_timer_t *timer)
 {
@@ -77,10 +87,10 @@ static void adc_one_shot(void)
     adc_set_clkdiv(0);
 }
 
-static void adc_free_running(void)
+static void adc_free_running(bool bits8)
 {
     adc_select_input(VOLTAGE_ADC_CHANNEL);
-    adc_fifo_setup(true, true, 1, false, false);
+    adc_fifo_setup(true, true, 1, false, bits8);
     adc_set_clkdiv(ADC_CLOCK_HZ / PLATFORM_SAMPLE_RATE_HZ - 1.0f);
 }
 
@@ -111,6 +121,10 @@ static void on_stream_buffer(void)
 
 void platform_init(void)
 {
+    watchdog_reset = watchdog_enable_caused_reboot();
+    watchdog_hw->scratch[0] = watchdog_reset ? watchdog_hw->scratch[0] + 1 : 0;
+    watchdog_restarts = watchdog_hw->scratch[0];
+
     stdio_init_all();
     gpio_init(led_pin);
     gpio_set_dir(led_pin, GPIO_OUT);
@@ -124,6 +138,13 @@ void platform_init(void)
     adc_init();
     adc_gpio_init(VOLTAGE_PIN);
     adc_set_temp_sensor_enabled(true);
+
+    tone_slice = pwm_gpio_to_slice_num(TONE_PIN);
+    gpio_set_function(TONE_PIN, GPIO_FUNC_PWM);
+    pwm_config tone_config = pwm_get_default_config();
+    pwm_config_set_clkdiv(&tone_config, (float)clock_get_hz(clk_sys) / TONE_TICKS_HZ);
+    pwm_init(tone_slice, &tone_config, true);
+    pwm_set_gpio_level(TONE_PIN, 0);
 
     block_channel = dma_claim_unused_channel(true);
     dma_channel_set_irq1_enabled(block_channel, true);
@@ -247,10 +268,10 @@ void platform_capture_get(platform_capture_t *capture)
     capture->handler_percent = duration ? 100.0f * capture_handler_us / duration : 0;
 }
 
-static dma_channel_config adc_dma_config(int channel)
+static dma_channel_config adc_dma_config(int channel, bool bits8)
 {
     dma_channel_config config = dma_channel_get_default_config(channel);
-    channel_config_set_transfer_data_size(&config, DMA_SIZE_16);
+    channel_config_set_transfer_data_size(&config, bits8 ? DMA_SIZE_8 : DMA_SIZE_16);
     channel_config_set_read_increment(&config, false);
     channel_config_set_write_increment(&config, true);
     channel_config_set_dreq(&config, DREQ_ADC);
@@ -263,8 +284,8 @@ bool platform_block_start(uint32_t count)
         return false;
     }
 
-    adc_free_running();
-    dma_channel_config config = adc_dma_config(block_channel);
+    adc_free_running(false);
+    dma_channel_config config = adc_dma_config(block_channel, false);
     block_ready = false;
     adc_user = ADC_BLOCK;
     dma_channel_configure(block_channel, &config, block_samples, &adc_hw->fifo, count, true);
@@ -290,19 +311,21 @@ uint32_t platform_block_time_us(void)
 
 bool platform_stream_start(uint8_t bits)
 {
-    if (platform_adc_busy() || bits != 16) {
+    if (platform_adc_busy() || (bits != 8 && bits != 16)) {
         return false;
     }
 
-    adc_free_running();
+    const bool bits8 = bits == 8;
+    stream_samples = PLATFORM_STREAM_BYTES * 8 / bits;
+    adc_free_running(bits8);
     for (uint i = 0; i < 2; ++i) {
         const int channel = stream_channels[i];
-        dma_channel_config config = adc_dma_config(channel);
+        dma_channel_config config = adc_dma_config(channel, bits8);
         channel_config_set_chain_to(&config, stream_channels[i ^ 1U]);
         stream_ready[i] = false;
         dma_channel_acknowledge_irq0(channel);
         dma_channel_configure(channel, &config, stream_buffers[i], &adc_hw->fifo,
-                              PLATFORM_STREAM_BYTES / sizeof(uint16_t), false);
+                              stream_samples, false);
         dma_channel_set_irq0_enabled(channel, true);
     }
     stream_overruns = 0;
@@ -343,7 +366,7 @@ const uint8_t *platform_stream_next(uint32_t *samples)
     if (!stream_ready[stream_next]) {
         return NULL;
     }
-    *samples = PLATFORM_STREAM_BYTES / sizeof(uint16_t);
+    *samples = stream_samples;
     return stream_buffers[stream_next];
 }
 
@@ -361,4 +384,46 @@ uint32_t platform_stream_overruns(void)
 void platform_write(const void *data, uint32_t bytes)
 {
     stdio_put_string(data, (int)bytes, false, false);
+}
+
+bool platform_tone_set(uint32_t hz)
+{
+    if (hz == 0) {
+        pwm_set_gpio_level(TONE_PIN, 0);
+        return true;
+    }
+    if (hz < 20 || hz > 20000) {
+        return false;
+    }
+
+    const uint32_t period = (TONE_TICKS_HZ + hz / 2) / hz;
+    pwm_set_wrap(tone_slice, (uint16_t)(period - 1));
+    pwm_set_gpio_level(TONE_PIN, (uint16_t)(period / 2));
+    return true;
+}
+
+bool platform_watchdog_enable(uint32_t timeout_ms)
+{
+    if (timeout_ms == 0 || timeout_ms > WATCHDOG_MAX_MS) {
+        return false;
+    }
+
+    watchdog_enable(timeout_ms, true);
+    return true;
+}
+
+void platform_watchdog_feed(void)
+{
+    watchdog_update();
+}
+
+bool platform_watchdog_caused_reset(uint32_t *restarts)
+{
+    *restarts = watchdog_restarts;
+    return watchdog_reset;
+}
+
+float platform_adc_volts(float code)
+{
+    return code * volts_per_count;
 }
