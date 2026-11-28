@@ -7,3 +7,4 @@ build/
 *.o
 *.obj
 __pycache__/
+.vscode/
