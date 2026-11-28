@@ -1,0 +1,9 @@
+build/
+*.elf
+*.bin
+*.uf2
+*.map
+*.hex
+*.o
+*.obj
+__pycache__/

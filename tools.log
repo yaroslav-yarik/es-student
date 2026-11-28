@@ -1,0 +1,9 @@
+git version 2.55.0.windows.5
+Python 3.15.0
+cmake version 4.4.3
+GNU Make 4.4.1
+arm-none-eabi-gcc.exe (GCC) 16.1.0
+code 1.147.0
+picotool v2.3.0 (Windows, GNU-16.1.0, Release)
+pico-sdk 2.3.0
+PICO_SDK_PATH=C:\Users\yar04\AppData\Local\ant-lab-pico\pico-sdk
