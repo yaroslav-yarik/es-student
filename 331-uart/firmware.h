@@ -1,0 +1,9 @@
+#pragma once
+
+#define FIRMWARE_NAME "es-uart"
+#define FIRMWARE_VERSION "1.0.0"
+#define FIRMWARE_PROJECT "331-uart"
+#define FIRMWARE_REPO "https://github.com/yaroslav-yarik/es-student"
+#ifndef FIRMWARE_BOARD
+#define FIRMWARE_BOARD "unknown"
+#endif
