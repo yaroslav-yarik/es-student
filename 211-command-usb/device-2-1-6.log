@@ -1,0 +1,40 @@
+задание: 2.1.6
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: 4150343032383616
+порт: COM15
+начало: 2026-12-01T23:14:26
+   0.000 --> boot_info
+   0.001 <-- boot_info
+   0.002 <-- vector table   0x10000100
+   0.002 <-- stack top    0x20042000
+   0.002 <-- reset        0x100001f7
+   0.003 <-- reset (even) 0x100001f6
+   0.003 <-- gpio in        0xd0000004
+   0.003 <-- led bit      0
+   0.004 <-- gpio_get     0
+   2.029 --> enable
+   2.030 <-- enable
+   2.030 <-- inf enable:20 led on
+   4.076 --> boot_info
+   4.077 <-- boot_info
+   4.077 <-- vector table   0x10000100
+   4.078 <-- stack top    0x20042000
+   4.078 <-- reset        0x100001f7
+   4.078 <-- reset (even) 0x100001f6
+   4.079 <-- gpio in        0xd0000004
+   4.079 <-- led bit      1
+   4.079 <-- gpio_get     1
+   6.110 --> disable
+   6.112 <-- disable
+   6.112 <-- inf disable:26 led off
+   8.132 --> boot_info
+   8.132 <-- boot_info
+   8.132 <-- vector table   0x10000100
+   8.133 <-- stack top    0x20042000
+   8.133 <-- reset        0x100001f7
+   8.134 <-- reset (even) 0x100001f6
+   8.135 <-- gpio in        0xd0000004
+   8.135 <-- led bit      0
+   8.135 <-- gpio_get     0
+итог: отправлено команд 5, принято строк 28

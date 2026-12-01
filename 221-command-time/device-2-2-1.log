@@ -1,0 +1,24 @@
+задание: 2.2.1
+проект: 221-command-time
+устройство: 2e8a:000a
+серийный номер: 4150343032383616
+порт: COM15
+начало: 2026-12-01T23:15:16
+   0.000 --> clk_info
+   0.001 <-- clk_info
+   0.002 <-- signal     set_khz measured_khz
+   0.003 <-- clk_ref      12000        12001
+   0.004 <-- clk_sys     125000       125000
+   0.005 <-- clk_peri    125000       125000
+   0.006 <-- clk_usb      48000        48000
+   0.007 <-- clk_adc      48000        48000
+   0.008 <-- rosc             -         5316
+   2.080 --> info
+   2.081 <-- info
+   2.081 <-- project: 221-command-time
+   2.082 <-- repo: https://github.com/yaroslav-yarik/es-student
+   2.083 <-- board: pico
+   2.083 <-- serial: 4150343032383616
+   2.084 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   2.085 <-- pico-sdk: 2.3.0
+итог: отправлено команд 2, принято строк 15

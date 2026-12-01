@@ -1,0 +1,27 @@
+задание: 2.1.2
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: 4150343032383616
+порт: COM15
+начало: 2026-12-01T23:14:04
+   0.000 --> enable
+   0.001 <-- enable
+   0.001 <-- inf enable:20 led on
+   2.017 --> disable
+   2.018 <-- disable
+   2.018 <-- inf disable:26 led off
+   4.062 --> info
+   4.063 <-- info
+   4.063 <-- project: 211-command-usb
+   4.065 <-- repo: https://github.com/yaroslav-yarik/es-student
+   4.065 <-- board: pico
+   4.065 <-- serial: 4150343032383616
+   4.066 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   4.067 <-- pico-sdk: 2.3.0
+   6.091 --> ping
+   6.092 <-- ping
+   6.092 <-- pong
+   8.134 --> nosuchcommand
+   8.134 <-- nosuchcommand
+   8.135 <-- err handle_command:58 unknown command: nosuchcommand
+итог: отправлено команд 5, принято строк 15

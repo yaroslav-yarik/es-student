@@ -1,0 +1,70 @@
+задание: 2.2.5
+проект: 221-command-time
+устройство: 2e8a:000a
+серийный номер: 4150343032383616
+порт: COM15
+начало: 2026-12-01T23:16:27
+   0.000 --> clk_info
+   0.001 <-- clk_info
+   0.001 <-- signal     set_khz measured_khz
+   0.002 <-- clk_ref      12000        12001
+   0.005 <-- clk_sys     125000       125000
+   0.006 <-- clk_peri    125000       125001
+   0.007 <-- clk_usb      48000        48000
+   0.008 <-- clk_adc      48000        48000
+   0.009 <-- rosc             -         5310
+   1.039 --> main_time_reset
+   1.040 <-- main_time_reset
+   1.040 <-- max reset
+   3.133 --> main_time_exec
+   3.134 <-- main_time_exec
+   3.135 <-- iteration avg 2.54 us, max 127 us
+   4.180 --> calc_pi
+   4.181 <-- calc_pi
+   8.880 <-- pi: 3.14159165
+   8.880 <-- time: 4698 ms
+  10.327 --> clk_sys_low
+  10.327 <-- clk_sys_low
+  10.329 <-- inf clk_sys_set:42 clk_sys 62500 kHz
+  11.364 --> clk_info
+  11.365 <-- clk_info
+  11.366 <-- signal     set_khz measured_khz
+  11.367 <-- clk_ref      12000        12001
+  11.368 <-- clk_sys      62500        62500
+  11.369 <-- clk_peri     48000        48000
+  11.370 <-- clk_usb      48000        48000
+  11.372 <-- clk_adc      48000        48000
+  11.373 <-- rosc             -         5325
+  12.389 --> uptime
+  12.390 <-- uptime
+  12.391 <-- uptime: 50986 ms
+  14.450 --> uptime
+  14.451 <-- uptime
+  14.452 <-- uptime: 53047 ms
+  15.486 --> main_time_reset
+  15.487 <-- main_time_reset
+  15.488 <-- max reset
+  17.574 --> main_time_exec
+  17.576 <-- main_time_exec
+  17.577 <-- iteration avg 5.12 us, max 285 us
+  18.618 --> calc_pi
+  18.619 <-- calc_pi
+  28.017 <-- pi: 3.14159165
+  28.017 <-- time: 9397 ms
+  29.693 --> clk_sys_default
+  29.694 <-- clk_sys_default
+  29.695 <-- inf clk_sys_set:42 clk_sys 125000 kHz
+  30.741 --> clk_info
+  30.742 <-- clk_info
+  30.744 <-- signal     set_khz measured_khz
+  30.745 <-- clk_ref      12000        12001
+  30.746 <-- clk_sys     125000       125001
+  30.747 <-- clk_peri     48000        48000
+  30.748 <-- clk_usb      48000        48000
+  30.748 <-- clk_adc      48000        48000
+  30.749 <-- rosc             -         5313
+  31.792 --> calc_pi
+  31.793 <-- calc_pi
+  36.493 <-- pi: 3.14159165
+  36.493 <-- time: 4698 ms
+итог: отправлено команд 14, принято строк 49
