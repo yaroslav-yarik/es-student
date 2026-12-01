@@ -189,7 +189,9 @@ static void cmd_edge(const command_t *command)
 
 static void print_uart(const char *prefix, const uint8_t *data, size_t size, uint32_t errors)
 {
-    fputs(prefix, stdout);
+    for (const char *cursor = prefix; *cursor; ++cursor) {
+        putchar((unsigned char)*cursor);
+    }
     for (size_t i = 0; i < size; ++i) {
         putchar(isprint(data[i]) ? data[i] : '.');
     }
