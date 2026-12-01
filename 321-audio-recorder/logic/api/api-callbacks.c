@@ -282,9 +282,10 @@ static void cmd_cap_dump(const command_t *command)
            capture.max_interval_us, (double)capture.handler_percent);
     for (uint32_t i = 0; i < capture.count; ++i) {
         if (i % 16 == 0) {
-            fputs("cap:", stdout);
+            printf("cap: %u", (unsigned)capture.samples[i]);
+        } else {
+            printf(" %u", (unsigned)capture.samples[i]);
         }
-        printf(" %u", (unsigned)capture.samples[i]);
         if (i % 16 == 15 || i + 1 == capture.count) {
             putchar('\n');
         }
