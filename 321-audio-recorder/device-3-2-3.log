@@ -1,0 +1,72 @@
+задание: 3.2.3
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: 4150343032383616
+порт: COM15
+начало: 2026-12-01T23:20:19
+   0.000 --> 
+   0.544 --> help
+   0.545 <-- help
+   0.545 <-- help             list of commands
+   0.545 <-- info             device passport
+   0.545 <-- uptime           time since reset
+   0.545 <-- led_enable       turn on LED
+   0.545 <-- led_disable      turn off LED
+   0.545 <-- led_blink        blink LED
+   0.545 <-- led_period       set blink period
+   0.546 <-- button           button state and press count
+   0.546 <-- pi_start         start calculating pi
+   0.546 <-- pi               calculation state and result
+   0.546 <-- profiling        stopwatch times
+   0.546 <-- profiling_reset  reset stopwatches
+   0.546 <-- get_voltage      measure voltage on GP26
+   0.547 <-- get_temp         measure chip temperature
+   0.547 <-- tm_start         start periodic measurement stream
+   0.547 <-- tm_stop          stop periodic measurement stream
+   0.547 <-- charge_on        drive the RC charging output high
+   0.547 <-- charge_off       drive the RC charging output low
+   0.547 <-- timer_blink_start blink by timer: timer_blink_start <period_ms>
+   0.547 <-- timer_blink_stop stop timer blink and report toggles
+   0.547 <-- cap_start        capture samples: cap_start <N> <period_us>
+   0.547 <-- cap_dump         report capture intervals and samples
+   0.547 <-- dma_cap          capture an ADC block with DMA: dma_cap <N>
+   0.548 <-- stream_start     start sending ADC frames: stream_start [8|16]
+   0.548 <-- stream_stop      stop streaming and report counters
+   0.548 <-- generate_tone    generate a PWM test tone: generate_tone <Hz>
+   0.548 <-- wdt_enable       enable watchdog: wdt_enable <timeout_ms>
+   0.605 <-- hang             stop serving commands until hardware watchdog resets
+   0.605 <-- reset_reason     explain last reset and report restart count
+   0.605 <-- mic_bias         measure microphone DC bias
+   0.605 <-- mic_level        measure microphone rms and peak: mic_level [<ms>]
+   1.604 --> info
+   1.655 <-- info
+   1.655 <-- name: es-audio-recorder
+   1.655 <-- version: 1.0.0
+   1.655 <-- project: 321-audio-recorder
+   1.655 <-- repo: https://github.com/yaroslav-yarik/es-student
+   1.655 <-- board: pico
+   1.655 <-- serial: 4150343032383616
+   1.655 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.655 <-- pico-sdk: 2.3.0
+   2.652 --> dma_cap 1000
+   2.704 <-- dma_cap 1000
+   2.704 <-- dma_cap: 1000 samples in 22675 us, expected 22675 us, min 647 max 954 mean 947.3
+   3.152 --> dma_cap 4410
+   3.204 <-- dma_cap 4410
+   3.268 <-- dma_cap: 4410 samples in 100002 us, expected 100000 us, min 645 max 954 mean 949.2
+   3.698 --> dma_cap 8192
+   3.759 <-- dma_cap 8192
+   3.945 <-- dma_cap: 8192 samples in 185761 us, expected 185759 us, min 664 max 956 mean 949.5
+   4.251 --> uptime
+   4.312 <-- uptime
+   4.312 <-- uptime: 37870 ms
+   4.805 --> dma_cap 0
+   4.865 <-- dma_cap 0
+   4.865 <-- error: N must be 1..8192
+   5.355 --> dma_cap 9000
+   5.414 <-- dma_cap 9000
+   5.414 <-- error: N must be 1..8192
+   5.902 --> dma_cap
+   5.958 <-- dma_cap
+   5.958 <-- error: usage dma_cap <N>
+итог: отправлено кадров 10, принято строк 55

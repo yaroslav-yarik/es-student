@@ -1,0 +1,87 @@
+задание: 3.2.6
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: 4150343032383616
+порт: COM15
+начало: 2026-12-01T23:20:39
+   0.000 --> 
+   0.562 --> help
+   0.563 <-- help
+   0.563 <-- help             list of commands
+   0.563 <-- info             device passport
+   0.563 <-- uptime           time since reset
+   0.563 <-- led_enable       turn on LED
+   0.563 <-- led_disable      turn off LED
+   0.563 <-- led_blink        blink LED
+   0.563 <-- led_period       set blink period
+   0.564 <-- button           button state and press count
+   0.564 <-- pi_start         start calculating pi
+   0.564 <-- pi               calculation state and result
+   0.564 <-- profiling        stopwatch times
+   0.564 <-- profiling_reset  reset stopwatches
+   0.564 <-- get_voltage      measure voltage on GP26
+   0.565 <-- get_temp         measure chip temperature
+   0.565 <-- tm_start         start periodic measurement stream
+   0.565 <-- tm_stop          stop periodic measurement stream
+   0.565 <-- charge_on        drive the RC charging output high
+   0.565 <-- charge_off       drive the RC charging output low
+   0.566 <-- timer_blink_start blink by timer: timer_blink_start <period_ms>
+   0.566 <-- timer_blink_stop stop timer blink and report toggles
+   0.566 <-- cap_start        capture samples: cap_start <N> <period_us>
+   0.566 <-- cap_dump         report capture intervals and samples
+   0.566 <-- dma_cap          capture an ADC block with DMA: dma_cap <N>
+   0.566 <-- stream_start     start sending ADC frames: stream_start [8|16]
+   0.566 <-- stream_stop      stop streaming and report counters
+   0.566 <-- generate_tone    generate a PWM test tone: generate_tone <Hz>
+   0.566 <-- wdt_enable       enable watchdog: wdt_enable <timeout_ms>
+   0.629 <-- hang             stop serving commands until hardware watchdog resets
+   0.629 <-- reset_reason     explain last reset and report restart count
+   0.629 <-- mic_bias         measure microphone DC bias
+   0.629 <-- mic_level        measure microphone rms and peak: mic_level [<ms>]
+   1.612 --> info
+   1.662 <-- info
+   1.662 <-- name: es-audio-recorder
+   1.662 <-- version: 1.0.0
+   1.662 <-- project: 321-audio-recorder
+   1.662 <-- repo: https://github.com/yaroslav-yarik/es-student
+   1.662 <-- board: pico
+   1.662 <-- serial: 4150343032383616
+   1.662 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.662 <-- pico-sdk: 2.3.0
+   2.625 --> reset_reason
+   2.679 <-- reset_reason
+   2.680 <-- reset: other, restarts 0
+   3.147 --> wdt_enable 9000
+   3.209 <-- wdt_enable 9000
+   3.209 <-- error: timeout_ms must be 1..8388
+   3.693 --> wdt_enable 2000
+   3.758 <-- wdt_enable 2000
+   3.758 <-- wdt: enabled, timeout 2000 ms
+   4.235 --> uptime
+   4.294 <-- uptime
+   4.295 <-- uptime: 51393 ms
+   7.247 --> uptime
+   7.297 <-- uptime
+   7.297 <-- uptime: 54407 ms
+   7.802 --> hang
+   7.804 <-- hang
+   7.804 <-- hang: superloop stopped
+   8.848 --- ждём перезапуска платы
+  10.717 --- плата снова на связи
+  10.717 --> reset_reason
+  10.767 <-- reset_reason
+  10.767 <-- reset: watchdog, restarts 1
+  11.260 --> uptime
+  11.321 <-- uptime
+  11.322 <-- uptime: 1423 ms
+  11.814 --> info
+  11.875 <-- info
+  11.875 <-- name: es-audio-recorder
+  11.875 <-- version: 1.0.0
+  11.875 <-- project: 321-audio-recorder
+  11.875 <-- repo: https://github.com/yaroslav-yarik/es-student
+  11.875 <-- board: pico
+  11.875 <-- serial: 4150343032383616
+  11.875 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+  11.875 <-- pico-sdk: 2.3.0
+итог: отправлено кадров 12, принято строк 66

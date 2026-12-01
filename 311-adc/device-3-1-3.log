@@ -1,0 +1,119 @@
+задание: 3.1.3
+проект: 311-adc
+устройство: 2e8a:000a
+серийный номер: 4150343032383616
+порт: COM15
+начало: 2026-12-01T23:19:15
+   0.000 --> 
+   0.502 --> help
+   0.503 <-- help
+   0.503 <-- help             list of commands
+   0.503 <-- info             device passport
+   0.503 <-- uptime           time since reset
+   0.503 <-- led_enable       turn on LED
+   0.503 <-- led_disable      turn off LED
+   0.503 <-- led_blink        blink LED
+   0.503 <-- led_period       set blink period
+   0.504 <-- button           button state and press count
+   0.504 <-- pi_start         start calculating pi
+   0.504 <-- pi               calculation state and result
+   0.504 <-- profiling        stopwatch times
+   0.504 <-- profiling_reset  reset stopwatches
+   0.504 <-- get_voltage      measure voltage on GP26
+   0.561 <-- get_temp         measure chip temperature
+   0.561 <-- tm_start         start periodic measurement stream
+   0.561 <-- tm_stop          stop periodic measurement stream
+   0.561 <-- charge_on        drive the RC charging output high
+   0.561 <-- charge_off       drive the RC charging output low
+   1.547 --> info
+   1.611 <-- info
+   1.611 <-- name: es-adc
+   1.611 <-- version: 1.0.0
+   1.611 <-- project: 311-adc
+   1.611 <-- repo: https://github.com/yaroslav-yarik/es-student
+   1.611 <-- board: pico
+   1.612 <-- serial: 4150343032383616
+   1.612 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.612 <-- pico-sdk: 2.3.0
+   2.577 --> tm_start 50
+   2.628 <-- tm_start 50
+   2.628 <-- telemetry: started, period 50 ms
+   2.628 <-- tm: 26587645 0.526 29.0
+   2.678 <-- tm: 26637487 0.544 29.0
+   2.678 <-- tm: 26687493 0.529 29.0
+   2.743 <-- tm: 26737492 0.545 29.0
+   2.798 <-- tm: 26787495 0.529 28.1
+   2.852 <-- tm: 26837490 0.549 28.5
+   2.917 <-- tm: 26887489 0.532 29.0
+   2.979 <-- tm: 26937492 0.545 29.5
+   2.979 <-- tm: 26987485 0.530 29.0
+   3.029 <-- tm: 27037492 0.554 29.0
+   3.082 <-- tm: 27087484 0.533 29.0
+   3.135 <-- tm: 27137487 0.545 29.0
+   3.192 <-- tm: 27187491 0.529 29.0
+   3.248 <-- tm: 27237492 0.545 29.0
+   3.308 <-- tm: 27287494 0.530 29.0
+   3.365 <-- tm: 27337484 0.544 29.0
+   3.426 <-- tm: 27387490 0.529 29.0
+   3.489 <-- tm: 27437493 0.543 29.0
+   3.489 <-- tm: 27487483 0.530 29.0
+   3.549 <-- tm: 27537487 0.536 29.0
+   3.611 <-- tm: 27587494 0.529 29.0
+   3.671 <-- tm: 27637486 0.545 29.0
+   3.732 <-- tm: 27687491 0.529 29.0
+   3.732 <-- tm: 27737494 0.545 29.0
+   3.794 <-- tm: 27787484 0.529 29.0
+   3.856 <-- tm: 27837495 0.543 29.0
+   3.917 <-- tm: 27887494 0.530 29.0
+   3.978 <-- tm: 27937495 0.545 28.5
+   4.040 <-- tm: 27987492 0.528 28.5
+   4.040 <-- tm: 28037495 0.557 29.0
+   4.101 <-- tm: 28087490 0.529 28.5
+   4.162 <-- tm: 28137486 0.545 29.0
+   4.224 <-- tm: 28187488 0.530 29.0
+   4.286 <-- tm: 28237490 0.545 29.0
+   4.286 <-- tm: 28287483 0.529 29.0
+   4.348 <-- tm: 28337495 0.544 29.0
+   4.411 <-- tm: 28387486 0.529 29.0
+   4.471 <-- tm: 28437490 0.544 29.0
+   4.532 <-- tm: 28487484 0.529 29.0
+   4.532 <-- tm: 28537494 0.536 28.5
+   4.594 <-- tm: 28587490 0.525 29.0
+   4.595 --> tm_stop
+   4.655 <-- tm_stop
+   4.655 <-- telemetry: stopped
+   5.641 --> tm_start
+   5.702 <-- tm_start
+   5.702 <-- telemetry: started, period 100 ms
+   5.702 <-- tm: 29651434 0.523 29.0
+   5.763 <-- tm: 29751322 0.525 28.5
+   5.886 <-- tm: 29851332 0.527 28.5
+   5.947 <-- tm: 29951324 0.527 29.0
+   6.059 <-- tm: 30051323 0.532 29.0
+   6.183 <-- tm: 30151325 0.526 29.0
+   6.248 <-- tm: 30251327 0.524 29.0
+   6.367 <-- tm: 30351330 0.526 29.0
+   6.482 <-- tm: 30451324 0.525 28.5
+   6.595 <-- tm: 30551327 0.520 29.0
+   6.655 <-- tm: 30651328 0.527 29.0
+   6.781 <-- tm: 30751328 0.524 29.0
+   6.894 <-- tm: 30851324 0.527 29.0
+   6.948 <-- tm: 30951328 0.524 29.0
+   7.068 <-- tm: 31051324 0.531 29.0
+   7.190 <-- tm: 31151323 0.527 29.0
+   7.191 --> tm_stop
+   7.247 <-- tm_stop
+   7.247 <-- telemetry: stopped
+   8.206 --> tm_start 5
+   8.259 <-- tm_start 5
+   8.259 <-- error: period_ms must be at least 10
+   8.747 --> tm_start 10 20
+   8.806 <-- tm_start 10 20
+   8.806 <-- error: usage tm_start [<period_ms>]
+   9.297 --> tm_start 5x
+   9.358 <-- tm_start 5x
+   9.358 <-- error: usage tm_start [<period_ms>]
+   9.845 --> get_voltage
+   9.907 <-- get_voltage
+   9.907 <-- voltage: 0.538 V
+итог: отправлено кадров 11, принято строк 101

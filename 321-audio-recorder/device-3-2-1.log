@@ -1,0 +1,88 @@
+задание: 3.2.1
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: 4150343032383616
+порт: COM15
+начало: 2026-12-01T23:20:00
+   0.000 --> 
+   0.550 --> help
+   0.552 <-- help
+   0.552 <-- help             list of commands
+   0.552 <-- info             device passport
+   0.552 <-- uptime           time since reset
+   0.552 <-- led_enable       turn on LED
+   0.552 <-- led_disable      turn off LED
+   0.552 <-- led_blink        blink LED
+   0.552 <-- led_period       set blink period
+   0.552 <-- button           button state and press count
+   0.552 <-- pi_start         start calculating pi
+   0.552 <-- pi               calculation state and result
+   0.553 <-- profiling        stopwatch times
+   0.553 <-- profiling_reset  reset stopwatches
+   0.553 <-- get_voltage      measure voltage on GP26
+   0.553 <-- get_temp         measure chip temperature
+   0.553 <-- tm_start         start periodic measurement stream
+   0.553 <-- tm_stop          stop periodic measurement stream
+   0.553 <-- charge_on        drive the RC charging output high
+   0.553 <-- charge_off       drive the RC charging output low
+   0.554 <-- timer_blink_start blink by timer: timer_blink_start <period_ms>
+   0.554 <-- timer_blink_stop stop timer blink and report toggles
+   0.554 <-- cap_start        capture samples: cap_start <N> <period_us>
+   0.554 <-- cap_dump         report capture intervals and samples
+   0.554 <-- dma_cap          capture an ADC block with DMA: dma_cap <N>
+   0.555 <-- stream_start     start sending ADC frames: stream_start [8|16]
+   0.557 <-- stream_stop      stop streaming and report counters
+   0.557 <-- generate_tone    generate a PWM test tone: generate_tone <Hz>
+   0.557 <-- wdt_enable       enable watchdog: wdt_enable <timeout_ms>
+   0.611 <-- hang             stop serving commands until hardware watchdog resets
+   0.611 <-- reset_reason     explain last reset and report restart count
+   0.611 <-- mic_bias         measure microphone DC bias
+   0.611 <-- mic_level        measure microphone rms and peak: mic_level [<ms>]
+   1.568 --> info
+   1.619 <-- info
+   1.619 <-- name: es-audio-recorder
+   1.619 <-- version: 1.0.0
+   1.619 <-- project: 321-audio-recorder
+   1.619 <-- repo: https://github.com/yaroslav-yarik/es-student
+   1.619 <-- board: pico
+   1.619 <-- serial: 4150343032383616
+   1.619 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.619 <-- pico-sdk: 2.3.0
+   2.601 --> timer_blink_start 250
+   2.652 <-- timer_blink_start 250
+   2.652 <-- timer_blink: started, period 250 ms
+   3.602 --> pi_start 3000000
+   3.653 <-- pi_start 3000000
+   3.653 <-- pi: started, 3000000 terms
+   4.633 --> uptime
+   4.694 <-- uptime
+   4.694 <-- uptime: 12087 ms
+   5.678 --> info
+   5.740 <-- info
+   5.740 <-- name: es-audio-recorder
+   5.740 <-- version: 1.0.0
+   5.740 <-- project: 321-audio-recorder
+   5.740 <-- repo: https://github.com/yaroslav-yarik/es-student
+   5.740 <-- board: pico
+   5.740 <-- serial: 4150343032383616
+   5.740 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   5.740 <-- pico-sdk: 2.3.0
+   6.720 --> pi
+   6.785 <-- pi
+   6.785 <-- pi: running
+   8.764 --> timer_blink_stop
+   8.824 <-- timer_blink_stop
+   8.824 <-- timer_blink: stopped, 24 toggles
+   9.802 --> timer_blink_start 100
+   9.863 <-- timer_blink_start 100
+   9.863 <-- timer_blink: started, period 100 ms
+  11.836 --> timer_blink_stop
+  11.900 <-- timer_blink_stop
+  11.901 <-- timer_blink: stopped, 20 toggles
+  12.884 --> timer_blink_start 5
+  12.939 <-- timer_blink_start 5
+  12.939 <-- error: period_ms must be 10..60000
+  13.387 --> timer_blink_start
+  13.437 <-- timer_blink_start
+  13.437 <-- error: usage timer_blink_start <period_ms>
+итог: отправлено кадров 13, принято строк 68
